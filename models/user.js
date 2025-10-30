@@ -1,5 +1,5 @@
-const mongaoose = require("mongoose")
-const userSchema = new mongaoose.Schema({
+const mongoose = require("mongoose")
+const userSchema = new mongoose.Schema({
     username: String,
     email: String,
     password: String,
@@ -10,6 +10,6 @@ const userSchema = new mongaoose.Schema({
     }
 })
 
-const userModel = mongaoose.model('user',userScema)
+const userModel = mongoose.model('user',userSchema)
 
 module.exports = userModel
