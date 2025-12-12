@@ -5,7 +5,6 @@ const dbCon = require('./config/db')
 const userModel = require('./models/user')
 app.use(morgan('dev'))
 
-
 app.set("view engine","ejs")
 
 app.use(express.json())
@@ -23,9 +22,21 @@ app.get('/profile',(req,res)=>{
 app.get('/register',(req,res)=>{
     res.render('register')
 })
-app.post('/register',(req,res)=>{
+app.post('/register',async (req,res)=>{
     const {username,email,password} = req.body
-    res.send('user registered')
+    const newUser = await userModel.create({
+        username:username,
+        email:email,
+        password:password
+    })
+    res.send(newUser)
+})
+app.get('/get-users',(req,res)=>{
+    userModel.find({
+        username:'varsha'
+    }).then((user) => {
+        res.send(user)
+    })
 })
 app.post('/get-form-data',(req,res)=>{
     console.log(req.body)
