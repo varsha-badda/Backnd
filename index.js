@@ -38,6 +38,23 @@ app.get('/get-users',(req,res)=>{
         res.send(user)
     })
 })
+
+app.get('/update-user',async (req,res)=>{
+    await userModel.findOneAndUpdate({
+        username : 'varsha'
+    }, {
+        email:'vv@gmail.com'
+    })
+    res.send('user updated')
+})
+
+app.get('/delete-user',async (req,res)=>{
+    await userModel.findOneAndDelete({
+        username:'anitha'
+    })
+    res.send("user deleted")
+})
+
 app.post('/get-form-data',(req,res)=>{
     console.log(req.body)
     res.send('received')
